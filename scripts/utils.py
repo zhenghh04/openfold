@@ -66,6 +66,10 @@ def add_data_args(parser: argparse.ArgumentParser):
 
 
 def get_nvidia_cc():
+    # OLCF-AMD: skip CUDA CC detection on non-NVIDIA (ROCm) systems
+    import torch as _t
+    if getattr(_t.version, "hip", None) is not None:
+        return None, None
     """
     Returns a tuple containing the Compute Capability of the first GPU
     installed in the system (formatted as a tuple of strings) and an error

@@ -16,6 +16,7 @@
 import re
 import copy
 import importlib
+import importlib.util  # OLCF-AMD: Python 3.12 requires explicit submodule import
 import ml_collections as mlc
 
 
